@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미니 성적 계산표</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="app-title">📊 미니 성적 계산표</h1>
+
+    <div class="table-wrapper">
+      <table id="grade-table">
+        <thead>
+          <tr>
+            <th class="col-no">No.</th>
+            <th class="col-name">이름</th>
+            <th class="col-score">HTML</th>
+            <th class="col-score">CSS</th>
+            <th class="col-score">JS</th>
+            <th class="col-total">총점</th>
+            <th class="col-avg">평균</th>
+            <th class="col-action">삭제</th>
+          </tr>
+        </thead>
+        <tbody id="student-tbody">
+          <!-- 학생 행이 동적으로 추가됩니다 -->
+        </tbody>
+        <tfoot>
+          <tr id="summary-row">
+            <td colspan="2" class="summary-label">전체 평균</td>
+            <td id="sum-html" class="summary-value">-</td>
+            <td id="sum-css"  class="summary-value">-</td>
+            <td id="sum-js"   class="summary-value">-</td>
+            <td id="sum-total" class="summary-value">-</td>
+            <td id="sum-avg"   class="summary-value">-</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="btn-area">
+      <button id="add-btn" class="btn-add" type="button">＋ 학생 추가</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

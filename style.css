@@ -1,0 +1,273 @@
+/* ===========================
+   Reset & Base
+=========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+  font-size: 14px;
+  background: #f0f2f5;
+  color: #1e1e2d;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* ===========================
+   Container
+=========================== */
+.container {
+  width: 100%;
+  max-width: 860px;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c2c3e;
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+}
+
+/* ===========================
+   Table Wrapper
+=========================== */
+.table-wrapper {
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* ===========================
+   Table
+=========================== */
+#grade-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* --- Column widths --- */
+.col-no     { width: 52px;  }
+.col-name   { width: 140px; }
+.col-score  { width: 90px;  }
+.col-total  { width: 80px;  }
+.col-avg    { width: 80px;  }
+.col-action { width: 60px;  }
+
+/* --- Header --- */
+thead tr {
+  background: #4b5563;
+}
+
+thead th {
+  padding: 10px 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+  border-right: 1px solid #5d6878;
+}
+
+thead th:last-child {
+  border-right: none;
+}
+
+/* --- Body rows --- */
+tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.15s;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+tbody td {
+  padding: 6px 8px;
+  border-right: 1px solid #e5e7eb;
+  text-align: center;
+  vertical-align: middle;
+}
+
+tbody td:last-child {
+  border-right: none;
+}
+
+/* Row number */
+.td-no {
+  font-size: 12px;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+/* Read-only computed cells */
+.td-total,
+.td-avg {
+  font-weight: 600;
+  color: #1d4ed8;
+  background: #eff6ff;
+  font-size: 13px;
+}
+
+/* --- Footer (Summary) --- */
+tfoot tr {
+  background: #f3f4f6;
+  border-top: 2px solid #d1d5db;
+}
+
+tfoot td {
+  padding: 9px 10px;
+  border-right: 1px solid #e5e7eb;
+  text-align: center;
+  vertical-align: middle;
+}
+
+tfoot td:last-child {
+  border-right: none;
+}
+
+.summary-label {
+  font-weight: 700;
+  font-size: 13px;
+  color: #374151;
+  text-align: center !important;
+}
+
+.summary-value {
+  font-weight: 600;
+  font-size: 13px;
+  color: #059669;
+}
+
+/* ===========================
+   Inputs inside table
+=========================== */
+.input-name,
+.input-score {
+  width: 100%;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1e1e2d;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  text-align: center;
+}
+
+.input-name {
+  text-align: left;
+}
+
+.input-name:focus,
+.input-score:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18);
+}
+
+/* Remove number input spin buttons */
+.input-score::-webkit-inner-spin-button,
+.input-score::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input-score {
+  -moz-appearance: textfield;
+}
+
+/* Validation error state */
+.input-score.error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22) !important;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-3px); }
+  50%  { transform: translateX(3px); }
+  75%  { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+/* ===========================
+   Delete Button
+=========================== */
+.btn-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #dc2626;
+  background: #fff0f0;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+/* ===========================
+   Add Student Button
+=========================== */
+.btn-area {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn-add {
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #3b82f6;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.1px;
+}
+
+.btn-add:hover {
+  background: #2563eb;
+}
+
+.btn-add:active {
+  transform: scale(0.97);
+}
+
+/* ===========================
+   Empty state hint
+=========================== */
+.empty-hint td {
+  padding: 20px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+  font-style: italic;
+}
